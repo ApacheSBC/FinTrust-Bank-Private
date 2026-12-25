@@ -4,7 +4,7 @@
 <div class="hero">
     <span class="badge">Cyber Agoge Bootcamp</span>
     <h1>Welcome to FinTrust Bank</h1>
-    <p class="tagline">Your first app on the bootcamp. Clone the repo, run it in Cursor, and log in—right here.</p>
+    <p class="tagline">A fictional banking application for practising secure login, account isolation and transfer integrity.</p>
 </div>
 
 <div class="steps">
@@ -16,17 +16,17 @@
     <div class="step">
         <span class="step-num">2</span>
         <h3>Run the app</h3>
-        <p>In the terminal: <code>flask run</code>. The app will be live at <code>http://127.0.0.1:5000</code>.</p>
+        <p>In the terminal: <code>flask --app app.app:create_app run</code>. The app will be live at <code>http://127.0.0.1:5000</code>.</p>
     </div>
     <div class="step">
         <span class="step-num">3</span>
         <h3>Log in</h3>
-        <p>Use the demo account and explore your dashboard.</p>
+        <p>Log in with the locally provisioned student account.</p>
     </div>
 </div>
 
 <div class="cta-block">
     <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-hero">Log in to FinTrust</a>
-    <p class="cta-hint">Demo: <strong>student</strong> / <strong>demopassword</strong></p>
+    <p class="cta-hint">Local training only. No real money or customer data.</p>
 </div>
 {% endblock %}

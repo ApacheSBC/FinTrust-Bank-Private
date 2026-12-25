@@ -2,12 +2,15 @@ services:
   fintrust-web:
     build: .
     ports:
-      - "5000:5000"
-    environment:
-      - CONTAINER=1
-    # Optional: persist SQLite for dev (uncomment to keep data across restarts)
-    # volumes:
-    #   - fintrust-data:/app/instance
-#
-# volumes:
-#   fintrust-data:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - fintrust-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  fintrust-data:

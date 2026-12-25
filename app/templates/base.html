@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}FinTrust Bank{% endblock %}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -18,7 +15,10 @@
         <nav>
             {% if session.get('username') %}
                 <a href="{{ url_for('dashboard.dashboard') }}">Dashboard</a>
-                <a href="{{ url_for('auth.logout') }}" class="nav-out">Logout</a>
+                <form method="post" action="{{ url_for('auth.logout') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="nav-out" type="submit">Logout</button>
+                </form>
             {% else %}
                 <a href="{{ url_for('public.index') }}">Home</a>
                 <a href="{{ url_for('auth.login') }}" class="nav-cta">Log in</a>
