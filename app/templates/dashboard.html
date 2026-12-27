@@ -8,26 +8,37 @@
 
     <section class="balance-card">
         <div class="card-label">Available balance</div>
-        <p class="balance">£{{ "%.2f"|format(balance) }}</p>
-        <p class="learning-note">Only you can see this balance &mdash; that’s <strong>confidentiality</strong>.</p>
+        <p class="balance">£{{ balance }}</p>
+        <p class="learning-note">This dashboard shows the signed-in account’s balance &mdash; that’s <strong>confidentiality</strong>.</p>
     </section>
 
     <section class="transfer-card">
         <h3>Make a transfer</h3>
-        {% if message %}
-        <p class="success">{{ message }}</p>
-        {% endif %}
-        {% if error %}
-        <p class="error">{{ error }}</p>
-        {% endif %}
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p class="{{ category }}" role="status">{{ message }}</p>
+        {% endfor %}
         <form method="post" action="{{ url_for('dashboard.dashboard') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <label for="to_user">Send to (username)</label>
-            <input type="text" id="to_user" name="to_user" placeholder="e.g. alice" required>
+            <input type="text" id="to_user" name="to_user" maxlength="64" placeholder="e.g. alice" required>
             <label for="amount">Amount (£)</label>
             <input type="number" id="amount" name="amount" step="0.01" min="0.01" placeholder="10.00" required>
             <button type="submit" class="btn btn-primary btn-block">Transfer</button>
         </form>
-        <p class="learning-note">The amount sent stays exactly as entered &mdash; that’s <strong>integrity</strong>.</p>
+        <p class="learning-note">Transfers use whole pennies and commit together &mdash; that’s <strong>integrity</strong>.</p>
+    </section>
+    <section class="transfer-card history-card">
+        <h3>Recent transfers</h3>
+        {% if history %}
+        <ul class="transfer-history">
+            {% for sender, recipient, pence in history %}
+            <li>
+                {% if sender == username %}<span>Sent to {{ recipient }}</span><strong>−£{{ format_pounds(pence) }}</strong>
+                {% else %}<span>Received from {{ sender }}</span><strong>+£{{ format_pounds(pence) }}</strong>{% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}<p class="learning-note">No transfers yet.</p>{% endif %}
     </section>
 </div>
 {% endblock %}

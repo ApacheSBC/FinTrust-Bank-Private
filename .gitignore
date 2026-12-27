@@ -29,9 +29,14 @@ instance/
 .DS_Store
 Thumbs.db
 
-# SQLite (optional; uncomment if you persist DB)
-# *.sqlite3
-# *.db
+# SQLite runtime data
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+ci-evidence/
 
 # Build / Docker
 dist/

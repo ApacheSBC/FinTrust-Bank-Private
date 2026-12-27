@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+.env
+.env.*
+instance
+**/__pycache__
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*
+**/*.db
+**/*.db-*
+ci-evidence

@@ -8,20 +8,16 @@
             <span class="brand-name">FinTrust Bank</span>
         </div>
         <h2>Log in</h2>
-        <p class="demo-hint">Use the demo account to get started.</p>
-        <div class="demo-creds">
-            <span><strong>student</strong></span>
-            <span class="sep">/</span>
-            <span><strong>demopassword</strong></span>
-        </div>
+        <p class="demo-hint">Use the student account and the password you selected during local setup.</p>
         {% if error %}
         <p class="error">{{ error }}</p>
         {% endif %}
         <form method="post" action="{{ url_for('auth.login') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <label for="username">Username</label>
-            <input type="text" id="username" name="username" required autocomplete="username" placeholder="e.g. student">
+            <input type="text" id="username" name="username" maxlength="64" required autocomplete="username" placeholder="e.g. student">
             <label for="password">Password</label>
-            <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="e.g. demopassword">
+            <input type="password" id="password" name="password" maxlength="1024" required autocomplete="current-password">
             <button type="submit" class="btn btn-primary btn-block">Log in</button>
         </form>
     </div>
